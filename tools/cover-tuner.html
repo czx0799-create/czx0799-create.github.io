@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>封面调图工具</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Microsoft YaHei", sans-serif; background: #f5f5f4; color: #1c1917; padding: 24px; }
+  h1 { font-size: 20px; margin-bottom: 4px; }
+  .tip { color: #78716c; font-size: 13px; margin-bottom: 16px; line-height: 1.7; }
+  .row { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .stage { position: relative; width: 640px; max-width: 100%; }
+  canvas { width: 100%; border: 1px solid #e7e5e4; border-radius: 8px; background: #fff; cursor: grab; touch-action: none; }
+  canvas:active { cursor: grabbing; }
+  .panel { flex: 1; min-width: 260px; background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 16px; }
+  label { display: block; font-size: 13px; color: #57534e; margin: 12px 0 4px; }
+  select, input[type=range] { width: 100%; }
+  select { padding: 6px 8px; border: 1px solid #d6d3d1; border-radius: 6px; font-size: 14px; }
+  .val { font-size: 12px; color: #a8a29e; }
+  button { margin-top: 16px; width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; font-size: 15px; cursor: pointer; }
+  button:hover { opacity: .9; }
+  .file { margin-top: 12px; font-size: 13px; }
+  code { background: #f5f5f4; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>封面调图工具</h1>
+  <p class="tip">
+    拖动画面调整位置,滑块缩放。切换比例可预览首页(三列)与案例页(两列)的卡片效果。<br>
+    满意后点「导出图片」,把下载的文件改名后拖进 <code>public\works\</code> 覆盖同名文件即可生效。
+  </p>
+
+  <div class="row">
+    <div class="stage"><canvas id="cv" width="640" height="464"></canvas></div>
+    <div class="panel">
+      <label>目标卡片比例</label>
+      <select id="ratio">
+        <option value="1.38">首页三列(约 1.38:1)</option>
+        <option value="2.07">案例页两列(约 2.07:1)</option>
+        <option value="1.78">原图 16:9</option>
+      </select>
+
+      <label>缩放 <span class="val" id="zoomVal">100%</span></label>
+      <input type="range" id="zoom" min="100" max="260" value="100">
+
+      <button id="reset">重置视图</button>
+      <button id="export">导出图片(1920 宽 JPG)</button>
+
+      <label class="file">或载入其他图片:</label>
+      <input type="file" id="file" accept="image/*">
+    </div>
+  </div>
+
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const STATE = { img: null, scale: 1, x: 0, y: 0, dragging: false, sx: 0, sy: 0, ratio: 1.38 };
+
+function fitCanvas() {
+  const W = 640, H = Math.round(W / STATE.ratio);
+  cv.width = W; cv.height = H;
+  if (STATE.img && STATE.scale === 1) centerImage();
+  draw();
+}
+
+function centerImage() {
+  const W = cv.width, H = cv.height, iw = STATE.img.width, ih = STATE.img.height;
+  STATE.scale = Math.max(W / iw, H / ih);          // cover:填满
+  STATE.x = (W - iw * STATE.scale) / 2;
+  STATE.y = (H - ih * STATE.scale) / 2;
+}
+
+function draw() {
+  if (!STATE.img) return;
+  const W = cv.width, H = cv.height;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(STATE.img, STATE.x, STATE.y, STATE.img.width * STATE.scale, STATE.img.height * STATE.scale);
+}
+
+cv.addEventListener('pointerdown', e => {
+  STATE.dragging = true; STATE.sx = e.offsetX - STATE.x; STATE.sy = e.offsetY - STATE.y;
+  cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove', e => {
+  if (!STATE.dragging) return;
+  STATE.x = e.offsetX - STATE.sx; STATE.y = e.offsetY - STATE.sy; draw();
+});
+cv.addEventListener('pointerup', () => STATE.dragging = false);
+
+document.getElementById('zoom').addEventListener('input', e => {
+  const old = STATE.scale;
+  STATE.scale = (Math.max(cv.width / STATE.img.width, cv.height / STATE.img.height)) * (e.target.value / 100);
+  // 以画布中心为锚点缩放
+  const cx = cv.width / 2, cy = cv.height / 2;
+  STATE.x = cx - (cx - STATE.x) * (STATE.scale / old);
+  STATE.y = cy - (cy - STATE.y) * (STATE.scale / old);
+  document.getElementById('zoomVal').textContent = e.target.value + '%';
+  draw();
+});
+
+document.getElementById('ratio').addEventListener('change', e => {
+  STATE.ratio = parseFloat(e.target.value);
+  const cur = STATE.scale / Math.max(cv.width / STATE.img.width, cv.height / STATE.img.height);
+  fitCanvas();
+  const base = Math.max(cv.width / STATE.img.width, cv.height / STATE.img.height);
+  STATE.scale = base * cur;
+  document.getElementById('zoom').value = Math.round(cur * 100);
+  document.getElementById('zoomVal').textContent = Math.round(cur * 100) + '%';
+  draw();
+});
+
+document.getElementById('reset').addEventListener('click', () => {
+  STATE.scale = 1; centerImage();
+  document.getElementById('zoom').value = 100;
+  document.getElementById('zoomVal').textContent = '100%';
+  draw();
+});
+
+document.getElementById('export').addEventListener('click', () => {
+  const OUT_W = 1920, OUT_H = Math.round(OUT_W / STATE.ratio);
+  const off = document.createElement('canvas');
+  off.width = OUT_W; off.height = OUT_H;
+  const octx = off.getContext('2d');
+  const k = OUT_W / cv.width;
+  octx.drawImage(STATE.img, STATE.x * k, STATE.y * k, STATE.img.width * STATE.scale * k, STATE.img.height * STATE.scale * k);
+  const a = document.createElement('a');
+  a.download = 'cover-' + STATE.ratio + '.jpg';
+  a.href = off.toDataURL('image/jpeg', 0.9);
+  a.click();
+});
+
+document.getElementById('file').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  loadImg(url);
+});
+
+function loadImg(src) {
+  const img = new Image();
+  img.onload = () => { STATE.img = img; document.getElementById('reset').click(); };
+  img.src = src;
+}
+
+// 默认载入 Callie 主 KV(需通过 dev server 访问本页)
+loadImg('/works/callie-kv.jpg');
+fitCanvas();
+</script>
+</body>
+</html>

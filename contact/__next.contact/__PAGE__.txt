@@ -1,0 +1,30 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/1jw-uwi6s1hl0.js"
+3:"/_next/static/chunks/2pm2_l_mdowhs.js"
+4:I[84834,["$2","$3"],"default"]
+5:I[39756,["$2","$3"],"default"]
+6:I[37457,["$2","$3"],"default"]
+7:I[86687,["$2","$3"],"default"]
+e:I[97367,["$2","$3"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$2","$3"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$2","$3"],"$14"]
+16:I[27201,["$2","$3"],"IconMark"]
+:HL["/_next/static/chunks/26rsc2vwdu2h_.css","style"]
+9:X
+c:X
+c:C
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"flex-1","children":[["$","div",null,{"className":"border-b border-line","children":["$","div",null,{"className":"mx-auto max-w-5xl px-6 py-20","children":[["$","p",null,{"className":"text-xs font-medium tracking-[0.35em] text-accent","children":"CONTACT"}],["$","h1",null,{"className":"mt-5 text-4xl font-bold tracking-tight sm:text-6xl","children":"联系我"}],"$undefined"]}]}],["$","div",null,{"className":"mx-auto max-w-5xl px-6 py-16","children":[["$","p",null,{"className":"max-w-2xl text-lg leading-relaxed text-muted","children":"品牌总监 / 市场总监方向的合作机会,欢迎聊聊。"}],["$","a",null,{"href":"mailto:10323576@qq.com","className":"mt-10 inline-block border-b-2 border-accent pb-1 text-3xl font-bold text-cream transition-colors hover:text-accent sm:text-4xl","children":"10323576@qq.com"}],["$","ul",null,{"className":"mt-14 grid gap-8 sm:grid-cols-3","children":[["$","li","电话",{"className":"border-t border-line pt-5","children":[["$","p",null,{"className":"text-xs tracking-[0.3em] text-muted","children":"电话"}],["$","p",null,{"className":"mt-3 font-medium text-cream","children":"18650990306"}]]}],["$","li","邮箱",{"className":"border-t border-line pt-5","children":[["$","p",null,{"className":"text-xs tracking-[0.3em] text-muted","children":"邮箱"}],["$","p",null,{"className":"mt-3 font-medium text-cream","children":"10323576@qq.com"}]]}],["$","li","微信",{"className":"border-t border-line pt-5","children":[["$","p",null,{"className":"text-xs tracking-[0.3em] text-muted","children":"微信"}],["$","p",null,{"className":"mt-3 font-medium text-cream","children":"your-wechat-id"}]]}]]}]]}]]}],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+a:[["children",{"s":"contact","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/26rsc2vwdu2h_.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1jw-uwi6s1hl0.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/2pm2_l_mdowhs.js","async":true}]],["$","html",null,{"lang":"zh-CN","className":"h-full antialiased","children":["$","body",null,{"className":"flex min-h-full flex-col bg-ink font-sans text-cream","children":[["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}],["$","footer",null,{"className":"border-t border-line","children":["$","div",null,{"className":"mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-6 py-10 text-sm text-muted sm:flex-row","children":[["$","p",null,{"children":["© ",["$","$L7",null,{}]," ","陈芝翔"," · 保留所有权利"]}],["$","p",null,{"className":"tracking-widest","children":"品牌总监 · 18年品牌营销全链路"}]]}]}]]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"陈芝翔 · 品牌创意与视觉设计"}],["$","meta","1",{"name":"description","content":"陈芝翔作品集:品牌 VI 设计、主视觉与制作物、TVC 创意、品牌策划、海外社媒运营。服务过奔驰、广汽三菱、中国移动等品牌。"}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L16","3",{}]]}]}],null]}],null]}],"p":"$@17","v":null,"s":"$9"}},"a":"$@18","u":"$@19","b":"JtFB9UkI4d_TgDtFzQjrr"}
+10:null
+9:300
+19:true
+9:C
+18:0
+b:"$undefined"
+8:"$undefined"
+17:"$undefined"
+11:"$undefined"
